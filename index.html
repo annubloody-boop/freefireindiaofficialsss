@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Free Fire India - Top Up</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<style>
+/* ================= RESET & TYPOGRAPHY ================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent;}
+html, body { width: 100%; overflow-x: hidden; position: relative; background-color: #0b0e14; }
+body { color: white; -webkit-font-smoothing: antialiased; }
+
+/* ================= VARIABLES ================= */
+:root {
+    --red-main: #e60000;
+    --red-hover: #b30000;
+    --blue-main: #0047b3;
+    --blue-hover: #003380;
+    --blue-light: #00a8ff;
+    --green-main: #00ff88;
+    --bg-dark: #0b0e14;
+    --bg-card: #11141c;
+    --border-color: #1f232d;
+    --theme-color: #00e5ff;
+}
+
+/* ================= LOADING OVERLAY ================= */
+#loading-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(11, 14, 20, 0.9); backdrop-filter: blur(5px);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 9999; opacity: 0; visibility: hidden; transition: 0.3s;
+}
+#loading-overlay.active { opacity: 1; visibility: visible; }
+.spinner {
+    width: 40px; height: 40px; border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left-color: var(--red-main); border-radius: 50%;
+    animation: spin 1s linear infinite; margin-bottom: 15px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 14px; font-weight: 600; color: #aaa; letter-spacing: 0.5px; }
+
+/* ================= HEADER ================= */
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background-color: #000; position: sticky; top: 0; z-index: 100; width: 100%; }
+.logo-area { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--red-main); }
+.logo-text h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+.logo-text h1 span { color: var(--red-main); }
+.logo-text p { font-size: 6px; color: #aaa; letter-spacing: 1px; font-weight: 500; margin-top: 1px; }
+.menu-btn { border: 1px solid var(--red-main); color: var(--red-main); padding: 5px 10px; border-radius: 6px; font-size: 16px; cursor: pointer; background: transparent; }
+
+/* ================= NAV ================= */
+nav { display: flex; justify-content: space-around; align-items: center; background: var(--bg-dark); padding: 10px 5px; border-bottom: 1px solid var(--border-color); width: 100%; }
+nav a { color: #aaa; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 20px; transition: 0.3s; cursor: pointer; white-space: nowrap; }
+nav a.active { background: var(--red-main); color: white; }
+
+/* ================= HOME PAGE ================= */
+#home-page { display: block; width: 100%; }
+.banner { width: 100%; height: auto; padding: 12px; }
+.banner img { width: 100%; border-radius: 10px; display: block; }
+.quick-topup { padding: 5px 15px 15px 15px; }
+.section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.diamond-icon { background: #1a1d24; padding: 8px; border-radius: 8px; border: 1px solid var(--red-main); color: var(--red-main); font-size: 16px; display: flex; justify-content: center; align-items: center; }
+.diamond-icon img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.section-title h2 { font-size: 16px; font-weight: 700; }
+.section-title p { font-size: 11px; color: #888; margin-top: 1px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 12px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { background: #1a1d24; color: #aaa; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 12px; white-space: nowrap; transition: 0.3s; }
+.tab.active { background: var(--red-main); color: white; }
+
+.packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.package-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 8px 10px 8px; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.package-card:hover { border-color: var(--blue-light); }
+.package-card.selected { border: 1.5px solid var(--blue-light); }
+.bonus-tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: #ffb800; color: #000; font-size: 8px; font-weight: 700; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+.diamond-pack-img { width: 40px; height: 40px; object-fit: contain; margin: 5px 0 8px 0; }
+.package-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.package-card p { font-size: 9px; color: #888; margin-bottom: 6px; }
+.price { color: var(--green-main); font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.buy-btn { width: 100%; background: var(--red-main); color: white; border: none; padding: 8px; border-radius: 6px; font-weight: 700; font-size: 10px; cursor: pointer; text-transform: uppercase; }
+
+/* ================= GOOGLE PLAY PAGE ================= */
+#google-play-page { display: none; padding: 12px; width: 100%; }
+.gp-header-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.gp-icon-box { width: 45px; height: 45px; background: #000; border-radius: 8px; display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid #333; flex-shrink: 0; }
+.gp-icon-box img { width: 100%; height: 100%; object-fit: cover; padding: 3px; }
+.gp-text-box h2 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.gp-text-box p { font-size: 10px; color: #888; }
+
+.gp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px; }
+.gp-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; position: relative; }
+.gp-card.selected { border: 1.5px solid var(--blue-light); }
+.gp-card.unavailable { opacity: 0.6; cursor: not-allowed; }
+.gp-card img { width: 28px; height: 28px; margin-bottom: 8px; object-fit: contain; }
+.gp-price { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.gp-bonus { background: #0f2a1c; color: var(--green-main); font-size: 8px; font-weight: 600; padding: 3px 6px; border-radius: 4px; display: inline-block; }
+.gp-unavailable-badge { background: #2a0f0f; color: #ff4d4d; font-size: 8px; font-weight: 600; padding: 3px 6px; border-radius: 4px; display: inline-block; }
+
+.gp-bottom-section { margin-bottom: 15px; }
+.custom-amount-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+.custom-amount-box label { display: block; color: var(--blue-light); font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+.input-wrapper { background: #000; border: 1px solid #333; border-radius: 6px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+.input-wrapper i { color: #666; font-size: 14px; }
+.input-wrapper input { background: transparent; border: none; color: white; font-size: 14px; outline: none; width: 100%; font-weight: 600; }
+.error-msg { color: #ff4d4d; font-size: 10px; margin-top: 6px; display: none; font-weight: 500; }
+.custom-bonus-result { display: none; background: #0f2a1c; border-radius: 6px; padding: 10px; margin-top: 12px; text-align: center; color: var(--green-main); font-size: 12px; font-weight: 700; }
+
+.buy-now-btn { width: 100%; background: var(--red-main); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.buy-now-btn:disabled { background: #333; color: #888; cursor: not-allowed; }
+
+/* ================= MEMBERSHIP PAGE ================= */
+#membership-page { display: none; padding: 12px; width: 100%; }
+.membership-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+.membership-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mem-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; text-align: center; }
+.mem-card img { width: 100%; border-radius: 6px; margin-bottom: 10px; }
+.mem-card h3 { font-size: 12px; font-weight: 600; margin-bottom: 5px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+.mem-card h3 i { color: var(--red-main); font-size: 10px; }
+.mem-price { color: var(--green-main); font-size: 16px; font-weight: 700; margin-bottom: 10px;}
+.mem-buy-btn { width: 100%; background: var(--red-main); color: white; border: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
+
+/* ================= FOOTER ================= */
+footer { background: #000; border-top: 1px solid var(--border-color); padding: 15px 12px 0 12px; width: 100%; margin-top: auto;}
+.footer-info h3 { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.footer-info p { font-size: 10px; color: #888; line-height: 1.5; margin-bottom: 4px; }
+.footer-info p span { color: #ccc; font-weight: 600; }
+.footer-buttons { display: flex; gap: 8px; margin: 12px 0 15px 0; }
+.policy-btn { background: var(--bg-card); color: white; border: 1px solid #333; padding: 8px 12px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; }
+.footer-bottom-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-top: 1px solid var(--border-color); }
+.footer-logo-area { display: flex; align-items: center; gap: 8px; }
+.footer-logo-img { width: 25px; height: 25px; border-radius: 6px; object-fit: cover; }
+.footer-logo-text { font-size: 14px; font-weight: 700; font-style: italic; }
+.footer-logo-text span { color: var(--red-main); }
+.telegram-footer-btn { display: flex; align-items: center; gap: 8px; background: rgba(0, 136, 204, 0.1); color: #0088cc; padding: 8px 15px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid rgba(0, 136, 204, 0.3); transition: 0.3s; }
+.telegram-footer-btn:hover { background: #0088cc; color: white; }
+.copyright { text-align: center; padding: 12px 0 15px 0; font-size: 9px; color: #666; }
+
+/* ================= MODALS ================= */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: 0.2s ease; padding: 15px; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-box { background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 14px; width: 100%; max-width: 380px; padding: 20px; position: relative; transform: scale(0.95); transition: 0.2s ease; }
+.modal-overlay.active .modal-box { transform: scale(1); }
+.modal-drag-handle { width: 30px; height: 4px; background: #333; border-radius: 4px; margin: 0 auto 15px auto; }
+.modal-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.modal-title-row .step-num { background: var(--red-main); color: white; width: 20px; height: 20px; display: flex; justify-content: center; align-items: center; border-radius: 4px; font-weight: 700; font-size: 12px; }
+.modal-title-row h3 { font-size: 16px; font-weight: 700; }
+.modal-input-group { margin-bottom: 15px; }
+.modal-input-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+.modal-input-wrapper { background: #000; border: 1px solid #333; border-radius: 6px; padding: 10px 12px; }
+.modal-input-wrapper input { background: transparent; border: none; color: white; font-size: 14px; outline: none; width: 100%; font-weight: 600; }
+.modal-btn { width: 100%; background: var(--red-main); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.error-text { color: #ff4d4d; font-size: 11px; margin-top: 4px; display: none; }
+
+/* Email Modal Specific */
+.email-input-wrapper { background: #e6f2ff; border: 1px solid #99ccff; border-radius: 6px; padding: 10px 12px; }
+.email-input-wrapper input { background: transparent; border: none; color: black; font-size: 14px; outline: none; width: 100%; font-weight: 600; }
+
+/* ================= CHECKOUT PAGE ================= */
+#checkout-page { display: none; padding: 15px; width: 100%; max-width: 500px; margin: 0 auto; min-height: 90vh; }
+.checkout-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.checkout-header .back-btn { width: 30px; height: 30px; border-radius: 50%; background: #1a1d24; border: none; display: flex; justify-content: center; align-items: center; font-size: 14px; color: white; cursor: pointer; }
+.checkout-header-text h2 { font-size: 18px; font-weight: 700; }
+.checkout-header-text p { font-size: 11px; color: #888; }
+
+.checkout-details-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+.checkout-item-info { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+.checkout-item-icon { background: #000; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--blue-light); display: flex; justify-content: center; align-items: center; font-size: 20px; color: var(--blue-light); }
+.checkout-item-text h3 { font-size: 14px; font-weight: 700; }
+.checkout-item-text p { font-size: 11px; color: #888; }
+
+.account-details h4 { font-size: 10px; color: #888; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px; }
+.detail-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: #aaa; }
+.detail-row span:last-child { color: white; font-weight: 600; }
+
+.bill-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; margin-bottom: 12px; }
+.bill-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: #aaa; }
+.bill-row.total { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); color: white; font-weight: 800; font-size: 15px; }
+.bill-row.total span:last-child { color: var(--green-main); }
+.bill-row .free { color: var(--green-main); font-weight: 600; }
+
+.secure-text { display: flex; align-items: center; gap: 8px; color: #888; font-size: 10px; margin-bottom: 15px; }
+.secure-text i { color: var(--blue-light); font-size: 14px; }
+
+.pay-btn { width: 100%; background: var(--red-main); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.pay-btn .pay-amount { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 6px; font-size: 14px; }
+
+/* ================= QR PAGE ================= */
+#qr-page { display: none; padding: 20px 15px; width: 100%; max-width: 500px; margin: 0 auto; min-height: 90vh; flex-direction: column; align-items: center; background: #0b0e14; }
+.qr-header-new { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.qr-header-new .back-btn { width: 35px; height: 35px; border-radius: 50%; background: #1a1d24; border: none; color: white; display: flex; justify-content: center; align-items: center; font-size: 16px; cursor: pointer;}
+.qr-header-new h2 { font-size: 18px; font-weight: 800; color: var(--theme-color); text-shadow: 0 0 10px rgba(0,229,255,0.5); }
+.qr-header-new p { font-size: 10px; color: var(--green-main); font-weight: 600; text-align: right; }
+
+.premium-payment-card { width: 100%; background: #0b2b5c; border-radius: 14px; padding: 16px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); border: 1px solid #1a3a6e; }
+.premium-top-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.premium-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f5a623, #e67e22); display: flex; justify-content: center; align-items: center; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; }
+.premium-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.premium-user-info { flex: 1; }
+.premium-user-info .pay-to { font-size: 10px; color: #a0b4d0; font-weight: 500; letter-spacing: 0.3px; }
+.premium-user-info .user-name { font-size: 15px; font-weight: 700; color: #ffffff; margin: 1px 0 2px 0; }
+.premium-user-info .user-uid { font-size: 11px; color: #a0b4d0; font-weight: 500; }
+.premium-bottom-box { background: #ffffff; border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.premium-amount-box .pay-label { font-size: 10px; color: #666; font-weight: 600; margin-bottom: 2px; }
+.premium-amount-box .pay-amount-value { font-size: 22px; font-weight: 800; color: #0b0e14; }
+.premium-type-box { text-align: right; }
+.premium-type-box .type-label { font-size: 9px; color: #666; font-weight: 600; margin-bottom: 4px; }
+.premium-type-box .type-value { font-size: 12px; font-weight: 800; color: #0b0e14; display: flex; align-items: center; gap: 4px; }
+.premium-type-box .type-value i { font-size: 10px; }
+
+.qr-main-box { width: 100%; background: linear-gradient(135deg, #003380, #001f4d); border: 2px solid var(--theme-color); border-radius: 16px; padding: 20px; box-shadow: 0 0 20px rgba(0, 229, 255, 0.2); position: relative; margin-bottom: 25px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.qr-img-wrapper { background: white; padding: 10px; border-radius: 10px; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; width: 220px; height: 220px; }
+.qr-img-wrapper canvas { width: 200px; height: 200px; display: block; }
+.scan-line-new { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--theme-color); box-shadow: 0 0 10px 3px rgba(0, 229, 255, 0.6); animation: scanNew 2.5s infinite linear; }
+@keyframes scanNew { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+.qr-features { display: flex; justify-content: space-between; width: 100%; margin-bottom: 25px; }
+.qr-feature-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #ddd; }
+.qr-feature-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); display: flex; justify-content: center; align-items: center; color: var(--theme-color); font-size: 16px; margin-bottom: 5px; }
+.qr-feature-item span { font-size: 10px; font-weight: 600; text-align: center; }
+
+.upi-action-buttons { width: 100%; display: flex; gap: 10px; margin-bottom: 20px; }
+.open-upi-btn { flex: 1; background: #2a2e3d; color: white; border: 1px solid #444; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; }
+.open-upi-btn i { color: #00e5ff; font-size: 16px;}
+.open-upi-btn:hover { background: #3a3f52; }
+
+.verify-btn-new { width: 100%; background: linear-gradient(90deg, var(--blue-main), var(--theme-color)); color: white; border: none; padding: 15px; border-radius: 30px; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); transition: 0.3s; }
+.verify-btn-new:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); transform: translateY(-2px); }
+
+#qr-page.red-theme { background: linear-gradient(180deg, #0b0e14 0%, #4d0000 100%); }
+#qr-page.red-theme .qr-header-new h2 { color: var(--red-main); text-shadow: 0 0 10px rgba(230,0,0,0.5); }
+#qr-page.red-theme .qr-main-box { border-color: var(--red-main); box-shadow: 0 0 20px rgba(230,0,0,0.2); background: linear-gradient(135deg, #4d0000, #1a0000); }
+#qr-page.red-theme .scan-line-new { background: var(--red-main); box-shadow: 0 0 10px 3px rgba(230,0,0,0.6); }
+#qr-page.red-theme .qr-feature-icon { background: rgba(230,0,0,0.1); border-color: rgba(230,0,0,0.3); color: var(--red-main); }
+#qr-page.red-theme .verify-btn-new { background: linear-gradient(90deg, var(--red-main), #ff4d4d); box-shadow: 0 0 20px rgba(230,0,0,0.4); }
+#qr-page.red-theme .verify-btn-new:hover { box-shadow: 0 0 30px rgba(230,0,0,0.6); }
+#qr-page.red-theme .open-upi-btn i { color: var(--red-main); }
+
+/* ================= UTR PAGE ================= */
+#utr-page { display: none; padding: 15px; width: 100%; max-width: 500px; margin: 0 auto; min-height: 90vh; align-items: center; flex-direction: column; justify-content: center;}
+.utr-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; width: 100%; text-align: center; }
+.utr-icon { width: 50px; height: 50px; background: rgba(230, 0, 0, 0.1); border: 1px solid var(--red-main); color: var(--red-main); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; margin: 0 auto 12px auto; }
+.utr-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.utr-sub { font-size: 12px; color: #888; margin-bottom: 15px; }
+.utr-input-group { margin-bottom: 15px; text-align: left; }
+.utr-input-group label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 6px; color: #aaa; }
+.utr-input-wrapper { background: #000; border: 1px solid #333; border-radius: 6px; padding: 12px; }
+.utr-input-wrapper input { background: transparent; border: none; color: white; font-size: 14px; outline: none; width: 100%; font-weight: 700; letter-spacing: 1px;}
+.utr-error { color: #ff4d4d; font-size: 11px; margin-top: 4px; display: none; text-align: left; }
+
+/* ================= FAILED PAGE ================= */
+#failed-page { display: none; padding: 15px; width: 100%; max-width: 500px; margin: 0 auto; min-height: 90vh; align-items: center; flex-direction: column; justify-content: center; text-align: center;}
+.failed-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 25px 15px; width: 100%; }
+.failed-icon { width: 65px; height: 65px; background: rgba(230, 0, 0, 0.1); border: 1.5px solid var(--red-main); color: var(--red-main); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; margin: 0 auto 15px auto; }
+.failed-title { font-size: 20px; font-weight: 800; color: var(--red-main); margin-bottom: 8px; }
+.failed-sub { font-size: 13px; color: #ccc; margin-bottom: 20px; line-height: 1.5; }
+.failed-reasons { background: #000; border-radius: 10px; padding: 12px; text-align: left; margin-bottom: 20px; }
+.failed-reasons h4 { font-size: 11px; color: #888; margin-bottom: 8px; text-transform: uppercase; }
+.failed-reasons ul { list-style: none; padding: 0; }
+.failed-reasons li { font-size: 11px; color: #bbb; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 6px; }
+.failed-reasons li i { color: var(--red-main); margin-top: 2px; font-size: 10px;}
+.retry-btn { width: 100%; background: var(--blue-main); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+/* Sidebar & Policy pages */
+.sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 999; opacity: 0; visibility: hidden; transition: 0.2s ease; }
+.sidebar-overlay.active { opacity: 1; visibility: visible; }
+.sidebar { position: fixed; top: 0; right: -320px; width: 280px; height: 100%; background-color: var(--bg-dark); z-index: 1000; transition: 0.3s ease; display: flex; flex-direction: column; }
+.sidebar.active { right: 0; }
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: #000; border-bottom: 1px solid var(--border-color); }
+.sidebar-logo-img { width: 30px; height: 30px; border-radius: 6px; }
+.sidebar-logo-text { font-size: 16px; font-weight: 700; }
+.sidebar-logo-text span { color: var(--red-main); }
+.close-btn { background: transparent; border: none; color: var(--red-main); font-size: 18px; }
+.sidebar-links { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px; background-color: var(--bg-card); border-radius: 8px; color: #ddd; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sidebar-link i { color: var(--red-main); width: 16px; text-align: center; }
+
+#privacy-page, #refund-page { display: none; padding: 15px; width: 100%; min-height: 80vh; }
+.container { max-width: 500px; margin: 0 auto; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.back-btn, .lang-btn { background: var(--bg-card); border: 1px solid #333; color: white; padding: 6px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+.lang-btn { border-color: var(--blue-light); color: var(--blue-light); }
+.privacy-title-area h1, .refund-main-title { font-size: 20px; font-weight: 800; color: var(--red-main); margin-bottom: 4px; }
+.privacy-title-area p, .refund-sub-title { font-size: 11px; color: #999; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+.policy-card, .refund-card { background: var(--bg-card); border-left: 3px solid var(--red-main); border-radius: 8px; padding: 15px; margin-bottom: 12px; }
+.refund-card { border-left: 3px solid var(--blue-light); }
+.policy-card h3, .refund-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.policy-card p, .refund-card p, .refund-card li { font-size: 11px; color: #bbb; line-height: 1.5; }
+.refund-card ul { margin-left: 15px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Processing...</div>
+</div>
+
+<!-- HEADER -->
+<header id="main-header">
+    <div class="logo-area" onclick="showPage('home')">
+        <img src="https://iili.io/oIVNNEB.md.png" alt="Logo" class="logo-img">
+        <div class="logo-text">
+            <h1>Free Fire <span>India</span></h1>
+            <p>FAST • SAFE • TRUSTED</p>
+        </div>
+    </div>
+    <button class="menu-btn" id="openMenuBtn"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<!-- SIDEBAR MENU -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebarMenu">
+    <div class="sidebar-header">
+        <div class="logo-area" style="display:flex; align-items:center; gap:8px;">
+            <img src="https://iili.io/oIVNNEB.md.png" alt="Logo" class="sidebar-logo-img">
+            <div class="sidebar-logo-text">Free Fire <span>India</span></div>
+        </div>
+        <button class="close-btn" id="closeMenuBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="sidebar-links">
+        <a class="sidebar-link" onclick="showPage('home')"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="sidebar-link" onclick="showPage('google-play')"><i class="fa-brands fa-google-play"></i> Google Play</a>
+        <a class="sidebar-link" onclick="showPage('membership')"><i class="fa-solid fa-crown"></i> Membership</a>
+        <a class="sidebar-link" onclick="showPage('privacy')"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
+        <a class="sidebar-link" onclick="showPage('refund')"><i class="fa-solid fa-rotate-left"></i> Refund Policy</a>
+        <a class="sidebar-link" href="https://t.me/+RSaxXdFeJcAwZDA9" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram Support</a>
+    </div>
+</div>
+
+<!-- NAVIGATION BAR -->
+<nav id="main-nav">
+    <a id="nav-home" onclick="showPage('home')"><i class="fa-solid fa-house"></i> Home</a>
+    <a id="nav-google-play" onclick="showPage('google-play')"><i class="fa-brands fa-google-play"></i> Google Play</a>
+    <a id="nav-membership" onclick="showPage('membership')"><i class="fa-solid fa-crown"></i> Membership</a>
+</nav>
+
+<!-- MAIN HOME PAGE -->
+<div id="home-page">
+    <div class="banner">
+        <img src="https://iili.io/oIVrMpS.md.png" alt="Banner">
+    </div>
+    <section class="quick-topup">
+        <div class="section-title">
+            <div class="diamond-icon"><img src="https://iili.io/ou0M7vR.md.png" alt="Diamond"></div>
+            <div>
+                <h2>Quick Top Up</h2>
+                <p>Choose your Free Fire Diamond pack</p>
+            </div>
+        </div>
+        <div class="tabs" id="tabs-container">
+            <button class="tab" onclick="selectTab(this)">100</button>
+            <button class="tab" onclick="selectTab(this)">310</button>
+            <button class="tab" onclick="selectTab(this)">520</button>
+            <button class="tab" onclick="selectTab(this)">1060</button>
+            <button class="tab" onclick="selectTab(this)">2180</button>
+            <button class="tab" onclick="selectTab(this)">5600</button>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+0 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 2000</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 249.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '249.00')">TOP UP</button>
+            </div>
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+50 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 3500</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 349.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '349.00')">TOP UP</button>
+            </div>
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+80 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 5420</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 499.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '499.00')">TOP UP</button>
+            </div>
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+120 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 7200</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 699.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '699.00')">TOP UP</button>
+            </div>
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+180 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 10800</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 1049.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '1049.00')">TOP UP</button>
+            </div>
+            <div class="package-card" onclick="selectPackage(this)">
+                <div class="bonus-tag">+300 Bonus</div>
+                <img src="https://iili.io/oIWz1K7.md.png" alt="Diamonds" class="diamond-pack-img">
+                <h3><i class="fa-solid fa-gem" style="color: var(--blue-light);"></i> 21600</h3>
+                <p>Diamonds</p>
+                <div class="price">₹ 2099.00</div>
+                <button class="buy-btn" onclick="openPlayerModal(event, '2099.00')">TOP UP</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- GOOGLE PLAY PAGE -->
+<div id="google-play-page">
+    <div class="gp-header-card">
+        <div class="gp-icon-box">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="Google Play Logo">
+        </div>
+        <div class="gp-text-box">
+            <h2>Google Play Gift Card</h2>
+            <p>Instant delivery to your email</p>
+        </div>
+    </div>
+
+    <div class="gp-grid">
+        <div class="gp-card unavailable">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹100</div>
+            <div class="gp-unavailable-badge"><i class="fa-solid fa-ban"></i> Unavailable</div>
+        </div>
+        <div class="gp-card" data-price="200" onclick="selectGpCard(this)">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹200</div>
+            <div class="gp-bonus"><i class="fa-solid fa-gift"></i> Get ₹400</div>
+        </div>
+        <div class="gp-card" data-price="500" onclick="selectGpCard(this)">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹500</div>
+            <div class="gp-bonus"><i class="fa-solid fa-gift"></i> Get ₹1000</div>
+        </div>
+        <div class="gp-card" data-price="700" onclick="selectGpCard(this)">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹700</div>
+            <div class="gp-bonus"><i class="fa-solid fa-gift"></i> Get ₹1400</div>
+        </div>
+        <div class="gp-card" data-price="1000" onclick="selectGpCard(this)">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹1000</div>
+            <div class="gp-bonus"><i class="fa-solid fa-gift"></i> Get ₹2000</div>
+        </div>
+        <div class="gp-card" data-price="2000" onclick="selectGpCard(this)">
+            <img src="https://iili.io/oIWJkp1.md.png" alt="GP">
+            <div class="gp-price">₹2000</div>
+            <div class="gp-bonus"><i class="fa-solid fa-gift"></i> Get ₹4000</div>
+        </div>
+    </div>
+
+    <div class="gp-bottom-section">
+        <div class="custom-amount-box">
+            <label>Custom Amount (Min ₹100 - Max ₹2500)</label>
+            <div class="input-wrapper">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <input type="number" id="customAmount" placeholder="Enter amount" oninput="validateAmount()">
+            </div>
+            <div class="error-msg" id="amountError">Amount must be between ₹100 and ₹2500</div>
+            <div class="custom-bonus-result" id="dynamicBonus">
+                <i class="fa-solid fa-gift"></i> Get ₹<span id="bonusValue">0</span>
+            </div>
+        </div>
+        
+        <button class="buy-now-btn" id="buyNowBtn" onclick="openEmailModal()"><i class="fa-solid fa-lock"></i> Buy Now</button>
+    </div>
+</div>
+
+<!-- MEMBERSHIP PAGE -->
+<div id="membership-page">
+    <h2 class="membership-title">Special Deals</h2>
+    <div class="membership-grid">
+        <div class="mem-card">
+            <img src="https://iili.io/oIVWE6F.md.png" alt="Weekly">
+            <h3>Weekly Membership <i class="fa-solid fa-circle-info"></i></h3>
+            <div class="mem-price">₹149.00</div>
+            <button class="mem-buy-btn" onclick="openPlayerModal(event, '149.00')">Buy Now</button>
+        </div>
+        <div class="mem-card">
+            <img src="https://iili.io/oIVYv5P.md.png" alt="Monthly">
+            <h3>Monthly Membership <i class="fa-solid fa-circle-info"></i></h3>
+            <div class="mem-price">₹299.00</div>
+            <button class="mem-buy-btn" onclick="openPlayerModal(event, '299.00')">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="checkout-page">
+    <div class="checkout-header">
+        <button class="back-btn" onclick="showPage('home')"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="checkout-header-text">
+            <h2>Checkout</h2>
+            <p>Confirm your order details</p>
+        </div>
+    </div>
+
+    <div class="checkout-details-card">
+        <div class="checkout-item-info">
+            <div class="checkout-item-icon" id="checkoutIconContainer"></div>
+            <div class="checkout-item-text">
+                <h3 id="checkoutItemTitle">Free Fire Diamonds</h3>
+                <p id="checkoutItemSub">Instant Delivery</p>
+            </div>
+        </div>
+        
+        <div class="account-details" id="playerDetailsSection">
+            <h4>Account Details</h4>
+            <div class="detail-row"><span>Player Name</span><span id="checkoutNickname">-</span></div>
+            <div class="detail-row"><span>Player UID</span><span id="checkoutUid">-</span></div>
+            <div class="detail-row"><span>Level & Likes</span><span id="checkoutLevelLikes">-</span></div>
+        </div>
+
+        <div class="account-details" id="gpDetailsSection" style="display: none;">
+            <h4>Account Details</h4>
+            <div class="detail-row"><span>Delivery Email</span><span id="checkoutEmail" style="color: white;">-</span></div>
+            <div class="detail-row"><span>Delivery Time</span><span style="color: var(--green-main);">Instant / Within 5 mins</span></div>
+        </div>
+    </div>
+
+    <div class="bill-section">
+        <div class="bill-row"><span>Item Subtotal</span><span id="subtotalPrice">₹ 249.00</span></div>
+        <div class="bill-row"><span>Processing Fee</span><span class="free">FREE</span></div>
+        <div class="bill-row total"><span>Total Amount</span><span id="totalPrice">₹ 249.00</span></div>
+    </div>
+
+    <div class="secure-text"><i class="fa-solid fa-shield-halved"></i> Secure payment via UPI, Cards, and Netbanking.</div>
+    <button class="pay-btn" onclick="startQrPayment()"><span><i class="fa-solid fa-lock"></i> Proceed to Pay</span><span class="pay-amount" id="payBtnAmount">₹249</span></button>
+</div>
+
+<!-- QR PAGE -->
+<div id="qr-page">
+    <div class="qr-header-new">
+        <button class="back-btn" onclick="showPage('checkout')"><i class="fa-solid fa-arrow-left"></i></button>
+        <h2>Scan & Pay</h2>
+        <div>
+            <p>Secure</p>
+            <p>Payment</p>
+        </div>
+    </div>
+
+    <div class="premium-payment-card">
+        <div class="premium-top-row">
+            <div class="premium-avatar">
+                <img src="https://iili.io/oIVNNEB.md.png" alt="Avatar">
+            </div>
+            <div class="premium-user-info" id="premiumUserInfo"></div>
+        </div>
+        <div class="premium-bottom-box">
+            <div class="premium-amount-box">
+                <div class="pay-label">Pay Amount</div>
+                <div class="pay-amount-value" id="premiumAmount">₹0.00</div>
+            </div>
+            <div class="premium-type-box">
+                <div class="type-label">Payment Type</div>
+                <div class="type-value"><i class="fa-solid fa-qrcode"></i> UPI QR</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qr-main-box">
+        <div class="qr-img-wrapper" id="qrContainer">
+            <canvas id="qrCanvas"></canvas>
+            <div class="scan-line-new"></div>
+        </div>
+    </div>
+
+    <div class="qr-features">
+        <div class="qr-feature-item">
+            <div class="qr-feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <span>100%<br>Secure</span>
+        </div>
+        <div class="qr-feature-item">
+            <div class="qr-feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <span>Instant<br>Payment</span>
+        </div>
+        <div class="qr-feature-item">
+            <div class="qr-feature-icon"><i class="fa-solid fa-check-double"></i></div>
+            <span>Trusted<br>Platform</span>
+        </div>
+    </div>
+
+    <div class="upi-action-buttons">
+        <button class="open-upi-btn" onclick="triggerUpiApp()">
+            <i class="fa-solid fa-mobile-screen"></i> Open UPI App
+        </button>
+    </div>
+
+    <button class="verify-btn-new" onclick="showPage('utr')">
+        <i class="fa-solid fa-circle-check"></i> Verify Payment
+    </button>
+</div>
+
+<!-- UTR ENTRY PAGE -->
+<div id="utr-page">
+    <div class="utr-box">
+        <div class="utr-icon"><i class="fa-solid fa-receipt"></i></div>
+        <h2 class="utr-title">Verify Payment</h2>
+        <p class="utr-sub">Enter the 12-digit UTR from your UPI app to confirm payment.</p>
+        <div class="utr-input-group">
+            <label>UTR Number</label>
+            <div class="utr-input-wrapper"><input type="text" id="utrInput" maxlength="12"></div>
+            <div class="utr-error" id="utrError">UTR must be exactly 12 digits.</div>
+        </div>
+        <button class="modal-btn" onclick="verifyUtr()">Continue</button>
+    </div>
+</div>
+
+<!-- PAYMENT FAILED PAGE -->
+<div id="failed-page">
+    <div class="failed-box">
+        <div class="failed-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+        <h2 class="failed-title">Payment Failed</h2>
+        <p class="failed-sub">Aapka payment fail ho chuka hai. Kripya punah prayas karein.</p>
+        <div class="failed-reasons">
+            <h4>Possible Reasons:</h4>
+            <ul>
+                <li><i class="fa-solid fa-circle-exclamation"></i> Invalid UTR number entered.</li>
+                <li><i class="fa-solid fa-circle-exclamation"></i> Payment was not received by the bank.</li>
+                <li><i class="fa-solid fa-circle-exclamation"></i> Network timeout or server error.</li>
+            </ul>
+        </div>
+        <button class="retry-btn" onclick="showPage('qr')"><i class="fa-solid fa-rotate-right"></i> Retry Payment</button>
+    </div>
+</div>
+
+<!-- PRIVACY & REFUND POLICY -->
+<div id="privacy-page">
+    <div class="container">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showPage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="lang-btn" id="privacyLangBtn" onclick="toggleLanguage('privacy')"><i class="fa-solid fa-language"></i> <span id="privacyLangText">Hindi</span></button>
+        </div>
+        <div class="privacy-title-area">
+            <h1 id="privacyTitle">Privacy Policy</h1>
+            <p id="privacySubtitle">Your privacy is important to us.</p>
+        </div>
+        
+        <div id="privacyContentEn">
+            <div class="policy-card"><h3><i class="fa-solid fa-database"></i> 1. Information Collection</h3><p>When you use our website, we collect your IP address, browser type, and visit time. This information is used to improve the website experience.</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-lock"></i> 2. Use of Information</h3><p>We do not sell your personal information (like name, email, phone number) to any third party. We only use the necessary information to process your payments and complete orders.</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-shield-halved"></i> 3. Data Security</h3><p>We implement appropriate technical measures to protect your data. However, no transmission over the internet is 100% secure.</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-cookie-bite"></i> 4. Cookies</h3><p>We use cookies to enhance your experience. You can disable cookies from your browser settings.</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-envelope"></i> 5. Contact Us</h3><p>If you have any privacy concerns, you can contact us through our Telegram support.</p></div>
+        </div>
+        <div id="privacyContentHi" style="display: none;">
+            <div class="policy-card"><h3><i class="fa-solid fa-database"></i> 1. जानकारी का संग्रह (Information Collection)</h3><p>जब आप हमारी वेबसाइट का उपयोग करते हैं, तो हम आपका IP पता, ब्राउज़र प्रकार और देखने का समय एकत्र करते हैं। इस जानकारी का उपयोग वेबसाइट के अनुभव को बेहतर बनाने के लिए किया जाता है।</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-lock"></i> 2. जानकारी का उपयोग (Use of Information)</h3><p>हम आपकी व्यक्तिगत जानकारी (जैसे नाम, ईमेल, फ़ोन नंबर) किसी तीसरे पक्ष को नहीं बेचते हैं। हम केवल आपके भुगतान को संसाधित करने और ऑर्डर पूरा करने के लिए आवश्यक जानकारी का उपयोग करते हैं।</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-shield-halved"></i> 3. डेटा सुरक्षा (Data Security)</h3><p>हम आपके डेटा की सुरक्षा के लिए उचित तकनीकी उपाय लागू करते हैं। हालाँकि, इंटरनेट पर कोई भी ट्रांसमिशन 100% सुरक्षित नहीं है।</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-cookie-bite"></i> 4. कुकीज़ (Cookies)</h3><p>हम आपके अनुभव को बेहतर बनाने के लिए कुकीज़ का उपयोग करते हैं। आप अपनी ब्राउज़र सेटिंग्स से कुकीज़ को अक्षम कर सकते हैं।</p></div>
+            <div class="policy-card"><h3><i class="fa-solid fa-envelope"></i> 5. संपर्क करें (Contact Us)</h3><p>यदि आपको कोई गोपनीयता संबंधी चिंता है, तो आप हमसे हमारे टेलीग्राम सपोर्ट के माध्यम से संपर्क कर सकते हैं।</p></div>
+        </div>
+    </div>
+</div>
+
+<div id="refund-page">
+    <div class="container">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showPage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="lang-btn" id="refundLangBtn" onclick="toggleLanguage('refund')"><i class="fa-solid fa-language"></i> <span id="refundLangText">Hindi</span></button>
+        </div>
+        <h1 class="refund-main-title" id="refundTitle">Refund Policy</h1>
+        <p class="refund-sub-title" id="refundSubtitle">Please read our refund policy before making a payment.</p>
+        
+        <div id="refundContentEn">
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-exclamation"></i> 1. Digital Products</h3><p>All products sold on our website (like Diamonds, Memberships, Gift Cards) are digital. Due to the nature of digital products, they cannot be returned once the order is completed.</p></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-xmark"></i> 2. When is Refund Not Available?</h3><p>Refunds will not be provided in the following cases:</p><ul><li>If you entered the wrong Free Fire UID.</li><li>If the diamonds have been successfully sent to your account.</li><li>If you purchased the wrong pack or product by mistake.</li></ul></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-check"></i> 3. When is Refund Available?</h3><p>Refunds will only be provided if:</p><ul><li>Payment was deducted but the order was not delivered (technical failure).</li><li>The order was canceled from our side.</li></ul></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-info"></i> 4. Refund Processing Time</h3><p>If a refund is approved, the amount will be credited back to your original payment source (UPI, Bank) within <strong>3 to 7 working days</strong>.</p></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-headset"></i> 5. Support</h3><p>For any refund-related issues, please contact us on Telegram Support. Our team will assist you.</p></div>
+        </div>
+        <div id="refundContentHi" style="display: none;">
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-exclamation"></i> 1. डिजिटल उत्पाद (Digital Products)</h3><p>हमारी वेबसाइट पर बेचे जाने वाले सभी उत्पाद (जैसे डायमंड, मेंबरशिप, गिफ्ट कार्ड) डिजिटल हैं। डिजिटल उत्पादों की प्रकृति के कारण, ऑर्डर पूरा होने के बाद उन्हें वापस नहीं किया जा सकता है।</p></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-xmark"></i> 2. रिफंड कब नहीं मिलेगा? (When is Refund Not Available?)</h3><p>निम्नलिखित मामलों में रिफंड प्रदान नहीं किया जाएगा:</p><ul><li>यदि आपने गलत Free Fire UID दर्ज किया है।</li><li>यदि डायमंड आपके खाते में सफलतापूर्वक भेज दिए गए हैं।</li><li>यदि आपने गलती से गलत पैक या उत्पाद खरीदा है।</li></ul></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-check"></i> 3. रिफंड कब मिलेगा? (When is Refund Available?)</h3><p>रिफंड केवल तभी प्रदान किया जाएगा जब:</p><ul><li>भुगतान कट गया हो लेकिन ऑर्डर डिलीवर नहीं हुआ हो (तकनीकी विफलता)।</li><li>ऑर्डर हमारी तरफ से रद्द कर दिया गया हो।</li></ul></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-circle-info"></i> 4. रिफंड प्रोसेसिंग समय (Refund Processing Time)</h3><p>यदि रिफंड स्वीकृत हो जाता है, तो राशि <strong>3 से 7 कार्य दिवसों</strong> के भीतर आपके मूल भुगतान स्रोत (UPI, बैंक) में वापस कर दी जाएगी।</p></div>
+            <div class="refund-card"><h3><i class="fa-solid fa-headset"></i> 5. सहायता (Support)</h3><p>रिफंड से संबंधित किसी भी समस्या के लिए, कृपया हमसे टेलीग्राम सपोर्ट पर संपर्क करें। हमारी टीम आपकी सहायता करेगी।</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+    <div class="footer-info">
+        <h3>Free Fire India Global Services Private Limited</h3>
+        <p>702, 7th Floor, Trade World – C Wing, Kamala Mills Compound, Senapati Bapat Marg, Lower Parel, Mumbai, Maharashtra – 400013.</p>
+        <br>
+        <p><span>CIN:</span> U72900MH2024PTC987654</p>
+        <p><span>GSTIN:</span> 27AAVCS4321B1Z0</p>
+    </div>
+    <div class="footer-buttons">
+        <a class="policy-btn" onclick="showPage('privacy')">Privacy Policy</a>
+        <a class="policy-btn" onclick="showPage('refund')">Refund Policy</a>
+    </div>
+    <div class="footer-bottom-row">
+        <div class="footer-logo-area">
+            <img src="https://iili.io/oIVNNEB.md.png" alt="Logo" class="footer-logo-img">
+            <div class="footer-logo-text">Free Fire <span>India</span></div>
+        </div>
+        <a href="https://t.me/+RSaxXdFeJcAwZDA9" target="_blank" class="telegram-footer-btn">
+            <i class="fa-brands fa-telegram"></i> Join Us
+        </a>
+    </div>
+    <div class="copyright">2026 Free Fire India : All Rights Reserved.</div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="playerModal">
+    <div class="modal-box">
+        <div class="modal-drag-handle"></div>
+        <div id="loginStep">
+            <div class="modal-title-row"><span class="step-num">1</span><h3>Login</h3></div>
+            <div class="modal-input-group">
+                <label>Player ID <i class="fa-solid fa-circle-question"></i></label>
+                <div class="modal-input-wrapper"><input type="text" id="playerIdInput" placeholder="Enter player ID"></div>
+                <div class="error-text" id="uidError">Player ID must be between 5 to 13 digits.</div>
+            </div>
+            <button class="modal-btn" id="loginBtn" onclick="verifyPlayerId()">Login</button>
+        </div>
+        <div id="accountStep" style="display: none;">
+            <div class="checkout-details-card" style="background: #000; margin-top: 15px; margin-bottom: 15px;">
+                <div class="detail-row"><span>Nickname:</span> <span id="modalNickname">-</span></div>
+                <div class="detail-row"><span>UID:</span> <span id="modalUid">-</span></div>
+                <div class="detail-row"><span>Level:</span> <span id="modalLevel">-</span></div>
+                <div class="detail-row"><span>Likes:</span> <span id="modalLikes">-</span></div>
+                <div class="detail-row"><span>Region:</span> <span id="modalRegion">-</span></div>
+            </div>
+            <button class="modal-btn" style="background: var(--green-main); color: #000;" onclick="goToCheckout('player')">Continue to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="emailModal">
+    <div class="modal-box">
+        <div class="modal-drag-handle"></div>
+        <div class="modal-title-row"><h3>Delivery Details</h3></div>
+        <p style="font-size:12px; color:#888; margin-bottom:15px;">Google Play Gift Card aapke email par bheja jayega. Kripya apna sahi Gmail ID dalein.</p>
+        <div class="modal-input-group">
+            <label>Email Address (Gmail)</label>
+            <div class="email-input-wrapper"><input type="email" id="emailInput" placeholder="example@gmail.com"></div>
+            <div class="error-text" id="emailError">Please enter a valid @gmail.com address.</div>
+        </div>
+        <button class="modal-btn" onclick="verifyEmail()" style="background: var(--blue-main);">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    // Global Variables
+    let currentPrice = 0;
+    let currentPlayerDetails = { nickname: "", uid: "", level: "", likes: "", region: "" };
+    let isTopUp = false;
+    let currentUpiLink = "";
+    let isVerifying = false;
+
+    // ==================================================
+    // ✅ FREE FIRE API CONFIGURATION
+    // ==================================================
+    const FF_API_BASE = "https://freefiresehokyabhai.vercel.app/info?uid=";
+
+    // Loading Overlay Helpers
+    function showLoading(text = "Processing...") {
+        document.getElementById('loading-overlay').classList.add('active');
+        document.querySelector('.loading-text').innerText = text;
+    }
+    function hideLoading() {
+        document.getElementById('loading-overlay').classList.remove('active');
+    }
+
+    // Sidebar
+    const openMenuBtn = document.getElementById('openMenuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    openMenuBtn.addEventListener('click', () => { sidebarMenu.classList.add('active'); sidebarOverlay.classList.add('active'); });
+    function closeSidebar() { sidebarMenu.classList.remove('active'); sidebarOverlay.classList.remove('active'); }
+    closeMenuBtn.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Page Switching
+    const pages = {
+        'home': document.getElementById('home-page'),
+        'google-play': document.getElementById('google-play-page'),
+        'membership': document.getElementById('membership-page'),
+        'privacy': document.getElementById('privacy-page'),
+        'refund': document.getElementById('refund-page'),
+        'checkout': document.getElementById('checkout-page'),
+        'qr': document.getElementById('qr-page'),
+        'utr': document.getElementById('utr-page'),
+        'failed': document.getElementById('failed-page')
+    };
+    const navLinks = {
+        'home': document.getElementById('nav-home'),
+        'google-play': document.getElementById('nav-google-play'),
+        'membership': document.getElementById('nav-membership')
+    };
+    const mainNav = document.getElementById('main-nav');
+    const mainHeader = document.getElementById('main-header');
+    const mainFooter = document.getElementById('main-footer');
+
+    function showPage(pageId) {
+        Object.values(pages).forEach(page => { if(page) page.style.display = 'none'; });
+        if(pages[pageId]) pages[pageId].style.display = 'block';
+        if(pageId === 'privacy' || pageId === 'refund') {
+            mainNav.style.display = 'none'; mainHeader.style.display = 'flex'; mainFooter.style.display = 'block';
+        } else if(pageId === 'checkout' || pageId === 'qr' || pageId === 'utr' || pageId === 'failed') {
+            mainNav.style.display = 'none'; mainHeader.style.display = 'none'; mainFooter.style.display = 'none';
+        } else {
+            mainNav.style.display = 'flex'; mainHeader.style.display = 'flex'; mainFooter.style.display = 'block';
+            Object.values(navLinks).forEach(link => { if(link) link.classList.remove('active'); });
+            if(navLinks[pageId]) navLinks[pageId].classList.add('active');
+        }
+        window.scrollTo(0, 0);
+        closeSidebar();
+    }
+    navLinks['home'].classList.add('active');
+
+    // Selection Logic
+    function selectTab(clickedTab) {
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        clickedTab.classList.add('active');
+    }
+    function selectPackage(clickedCard) {
+        document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+        clickedCard.classList.add('selected');
+    }
+    function selectGpCard(clickedCard) {
+        document.querySelectorAll('.gp-card:not(.unavailable)').forEach(card => card.classList.remove('selected'));
+        clickedCard.classList.add('selected');
+        const price = clickedCard.getAttribute('data-price');
+        if(price) {
+            document.getElementById('customAmount').value = price;
+            validateAmount();
+        }
+    }
+
+    // Modals & Validation
+    function openPlayerModal(event, price) {
+        if(event) event.stopPropagation();
+        currentPrice = parseFloat(price);
+        isTopUp = true;
+        document.getElementById('loginStep').style.display = 'block';
+        document.getElementById('accountStep').style.display = 'none';
+        document.getElementById('uidError').style.display = 'none';
+        document.getElementById('playerIdInput').value = "";
+        document.getElementById('playerModal').classList.add('active');
+    }
+    
+    function openEmailModal() {
+        const amountVal = parseFloat(document.getElementById('customAmount').value);
+        if (isNaN(amountVal) || amountVal < 100 || amountVal > 2500) {
+            document.getElementById('amountError').style.display = 'block';
+            return;
+        }
+        isTopUp = false;
+        currentPrice = amountVal; 
+        document.getElementById('emailInput').value = "";
+        document.getElementById('emailError').style.display = 'none';
+        document.getElementById('emailModal').classList.add('active');
+    }
+    function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+
+    // ==================================================
+    // ✅ FETCH WITH TIMEOUT HELPER
+    // ==================================================
+    async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const resp = await fetch(url, { signal: controller.signal });
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}`);
+            }
+            return await resp.json();
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    // ==================================================
+    // ✅ PLAYER ID VERIFICATION — FIXED FOR ACTUAL API
+    // ==================================================
+    async function verifyPlayerId() {
+        if (isVerifying) return;
+        
+        const uid = document.getElementById('playerIdInput').value.trim();
+        const errorText = document.getElementById('uidError');
+        const loginBtn = document.getElementById('loginBtn');
+
+        if (!/^\d{5,13}$/.test(uid)) {
+            errorText.innerText = "Player ID must be between 5 to 13 digits.";
+            errorText.style.display = 'block';
+            return;
+        }
+
+        errorText.style.display = 'none';
+        isVerifying = true;
+        loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+        loginBtn.disabled = true;
+
+        const apiUrl = `${FF_API_BASE}${encodeURIComponent(uid)}`;
+        const uidEnc = encodeURIComponent(uid);
+
+        const attempts = [
+            { name: "php-proxy", url: `proxy.php?uid=${uidEnc}` },
+            { name: "netlify-fn", url: `/.netlify/functions/proxy?uid=${uidEnc}` },
+            { name: "direct", url: apiUrl },
+        ];
+
+        let data = null;
+
+        for (const att of attempts) {
+            try {
+                console.log(`[FF] Trying ${att.name}...`);
+                const parsed = await fetchJsonWithTimeout(att.url, 8000);
+                const info = parsed.basic_info || parsed.basicInfo || parsed.data || parsed;
+                if (info && (info.nickname || info.PlayerNickname)) {
+                    data = parsed;
+                    console.log(`[FF] ✅ Success via ${att.name}`);
+                    break;
+                } else {
+                    console.warn(`[FF] ${att.name}: No player data`, parsed);
+                }
+            } catch (e) {
+                console.warn(`[FF] ${att.name} failed:`, e.message);
+            }
+        }
+
+        try {
+            if (!data) {
+                throw new Error("All fetch attempts failed");
+            }
+
+            const info = data.basic_info || data.basicInfo || data.data || data;
+
+            const nickname  = info.nickname  || info.PlayerNickname || "";
+            const level     = info.level     || "N/A";
+            const likes     = info.liked     || info.likes || "0";
+            const region    = data._region   || info.region || "IND";
+            const accountId = info.account_id || info.accountid || info.uid || uid;
+
+            if (nickname && String(nickname).trim() !== "") {
+                currentPlayerDetails = {
+                    nickname: String(nickname),
+                    uid:      String(accountId),
+                    level:    String(level),
+                    likes:    String(likes),
+                    region:   String(region)
+                };
+
+                document.getElementById('modalNickname').innerText = currentPlayerDetails.nickname;
+                document.getElementById('modalUid').innerText      = currentPlayerDetails.uid;
+                document.getElementById('modalLevel').innerText    = currentPlayerDetails.level;
+                document.getElementById('modalLikes').innerText    = currentPlayerDetails.likes;
+                document.getElementById('modalRegion').innerText   = currentPlayerDetails.region;
+
+                document.getElementById('loginStep').style.display = 'none';
+                document.getElementById('accountStep').style.display = 'block';
+            } else {
+                throw new Error("Invalid UID");
+            }
+
+        } catch (error) {
+            console.error("[FF] Verification error:", error);
+            if (error.message === "Invalid UID") {
+                errorText.innerText = "Invalid Player ID! Kripya sahi UID daalein.";
+            } else {
+                errorText.innerText = "Network Error! Kripya thodi der baad try karein.";
+            }
+            errorText.style.display = 'block';
+        } finally {
+            isVerifying = false;
+            loginBtn.innerHTML = 'Login';
+            loginBtn.disabled = false;
+        }
+    }
+
+    function verifyEmail() {
+        const email = document.getElementById('emailInput').value.trim();
+        const errorText = document.getElementById('emailError');
+        if (!email.toLowerCase().endsWith('@gmail.com')) {
+            errorText.style.display = 'block';
+            return;
+        }
+        errorText.style.display = 'none';
+        
+        closeModal('emailModal');
+        goToCheckout('google-play', email);
+    }
+
+    function goToCheckout(type, email = '') {
+        if (type === 'player') {
+            document.getElementById('checkoutUid').innerText = currentPlayerDetails.uid;
+            document.getElementById('checkoutNickname').innerText = currentPlayerDetails.nickname;
+            document.getElementById('checkoutLevelLikes').innerHTML = `Lvl ${currentPlayerDetails.level} | <i class="fa-solid fa-thumbs-up" style="color:var(--blue-light);"></i> ${currentPlayerDetails.likes}`;
+            
+            document.getElementById('checkoutIconContainer').innerHTML = '<i class="fa-solid fa-gem"></i>';
+            document.getElementById('checkoutItemTitle').innerText = "Free Fire Diamonds";
+            document.getElementById('checkoutItemSub').innerText = "Instant Delivery";
+            
+            document.getElementById('playerDetailsSection').style.display = 'block';
+            document.getElementById('gpDetailsSection').style.display = 'none';
+            closeModal('playerModal');
+        } else {
+            document.getElementById('checkoutEmail').innerText = email;
+            
+            document.getElementById('checkoutIconContainer').innerHTML = '<i class="fa-brands fa-google-play" style="color: #00c3ff;"></i>';
+            document.getElementById('checkoutItemTitle').innerText = "Google Play Gift Card";
+            document.getElementById('checkoutItemSub').innerText = "Instant Delivery";
+            
+            document.getElementById('playerDetailsSection').style.display = 'none';
+            document.getElementById('gpDetailsSection').style.display = 'block';
+        }
+        
+        const formattedPrice = parseFloat(currentPrice).toFixed(2);
+        document.getElementById('subtotalPrice').innerText = `₹ ${formattedPrice}`;
+        document.getElementById('totalPrice').innerText = `₹ ${formattedPrice}`;
+        document.getElementById('payBtnAmount').innerText = `₹${formattedPrice}`;
+        
+        showPage('checkout');
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) { event.target.classList.remove('active'); }
+    }
+
+    // QR Logic
+    function startQrPayment() {
+        showPage('qr');
+        
+        const price = parseFloat(currentPrice) || 0;
+        const qrPage = document.getElementById('qr-page');
+        const premiumUserInfo = document.getElementById('premiumUserInfo');
+        const premiumAmount = document.getElementById('premiumAmount');
+
+        premiumAmount.innerText = `₹${price.toFixed(2)}`;
+
+        if (isTopUp) {
+            qrPage.classList.add('red-theme');
+            premiumUserInfo.innerHTML = `
+                <div class="pay-to">Pay To</div>
+                <div class="user-name">${currentPlayerDetails.nickname}</div>
+                <div class="user-uid">${currentPlayerDetails.uid}</div>
+            `;
+        } else {
+            qrPage.classList.remove('red-theme');
+            premiumUserInfo.innerHTML = `
+                <div class="pay-to">Pay To</div>
+                <div class="user-name">Google Play</div>
+                <div class="user-uid">Gift Card</div>
+            `;
+        }
+
+        currentUpiLink = `upi://pay?pa=pujadayan@fam&am=${price}&cu=INR`;
+        
+        const qrCanvas = document.getElementById('qrCanvas');
+        new QRious({
+            element: qrCanvas,
+            value: currentUpiLink,
+            size: 200,
+            background: '#ffffff',
+            foreground: '#000000',
+            level: 'H'
+        });
+
+        setTimeout(() => { triggerUpiApp(); }, 500);
+    }
+
+    function triggerUpiApp() {
+        if(currentUpiLink) { window.location.href = currentUpiLink; }
+    }
+
+    // UTR Logic
+    function verifyUtr() {
+        const utr = document.getElementById('utrInput').value.trim();
+        const errorText = document.getElementById('utrError');
+        if (!/^\d{12}$/.test(utr)) {
+            errorText.style.display = 'block';
+            return;
+        }
+        errorText.style.display = 'none';
+        
+        showLoading("Verifying Payment...");
+        setTimeout(() => { 
+            hideLoading();
+            showPage('failed'); 
+        }, 2000);
+    }
+
+    // Language Toggle
+    let currentPrivacyLang = 'en';
+    let currentRefundLang = 'en';
+    function toggleLanguage(type) {
+        if (type === 'privacy') {
+            const en = document.getElementById('privacyContentEn'), hi = document.getElementById('privacyContentHi'), btn = document.getElementById('privacyLangText'), title = document.getElementById('privacyTitle'), sub = document.getElementById('privacySubtitle');
+            if (currentPrivacyLang === 'en') {
+                en.style.display = 'none'; hi.style.display = 'block'; btn.innerText = 'English'; title.innerText = 'गोपनीयता नीति'; sub.innerText = 'आपकी गोपनीयता हमारे लिए महत्वपूर्ण है।'; currentPrivacyLang = 'hi';
+            } else {
+                en.style.display = 'block'; hi.style.display = 'none'; btn.innerText = 'Hindi'; title.innerText = 'Privacy Policy'; sub.innerText = 'Your privacy is important to us.'; currentPrivacyLang = 'en';
+            }
+        } else if (type === 'refund') {
+            const en = document.getElementById('refundContentEn'), hi = document.getElementById('refundContentHi'), btn = document.getElementById('refundLangText'), title = document.getElementById('refundTitle'), sub = document.getElementById('refundSubtitle');
+            if (currentRefundLang === 'en') {
+                en.style.display = 'none'; hi.style.display = 'block'; btn.innerText = 'English'; title.innerText = 'रिफंड नीति'; sub.innerText = 'भुगतान करने से पहले कृपया हमारी रिफंड नीति पढ़ें।'; currentRefundLang = 'hi';
+            } else {
+                en.style.display = 'block'; hi.style.display = 'none'; btn.innerText = 'Hindi'; title.innerText = 'Refund Policy'; sub.innerText = 'Please read our refund policy before making a payment.'; currentRefundLang = 'en';
+            }
+        }
+    }
+
+    // Custom Amount Validation
+    const customAmountInput = document.getElementById('customAmount');
+    const amountError = document.getElementById('amountError');
+    const buyNowBtn = document.getElementById('buyNowBtn');
+    const dynamicBonus = document.getElementById('dynamicBonus');
+    const bonusValue = document.getElementById('bonusValue');
+
+    function validateAmount() {
+        const value = parseFloat(customAmountInput.value);
+        if (customAmountInput.value === "") {
+            amountError.style.display = 'none'; dynamicBonus.style.display = 'none'; buyNowBtn.disabled = false; 
+        } else if (value < 100 || value > 2500) {
+            amountError.style.display = 'block'; dynamicBonus.style.display = 'none'; buyNowBtn.disabled = true;
+        } else {
+            amountError.style.display = 'none';
+            bonusValue.innerText = value * 2;
+            dynamicBonus.style.display = 'block';
+            buyNowBtn.disabled = false;
+        }
+    }
+</script>
+
+</body>
+</html>
